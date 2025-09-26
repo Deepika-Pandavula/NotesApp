@@ -1,0 +1,62 @@
+import java.io.*;
+import java.util.Scanner;
+
+public class NotesApp {
+    private static final String FILE_NAME = "notes.txt";
+
+    public static void writeNote() {
+        try (Scanner sc = new Scanner(System.in);
+             FileWriter fw = new FileWriter(FILE_NAME, true)) {
+            System.out.println("Enter your note (type 'end' on a new line to finish):");
+            while (true) {
+                String line = sc.nextLine();
+                if (line.equalsIgnoreCase("end")) break;
+                fw.write(line + System.lineSeparator());
+            }
+            System.out.println("Note saved successfully!");
+        } catch (IOException e) {
+            System.out.println("Error writing note: " + e.getMessage());
+        }
+    }
+
+    public static void readNotes() {
+        try (BufferedReader br = new BufferedReader(new FileReader(FILE_NAME))) {
+            String line;
+            System.out.println("\n=== Your Notes ===");
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+            System.out.println("==================\n");
+        } catch (FileNotFoundException e) {
+            System.out.println("No notes found. Please write a note first.");
+        } catch (IOException e) {
+            System.out.println("Error reading notes: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n=== Notes App ===");
+            System.out.println("1. Write Note");
+            System.out.println("2. View Notes");
+            System.out.println("3. Exit");
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1 -> writeNote();
+                case 2 -> readNotes();
+                case 3 -> {
+                    running = false;
+                    System.out.println("Exiting Notes App. Goodbye!");
+                }
+                default -> System.out.println("Invalid choice. Try again.");
+            }
+        }
+        sc.close();
+    }
+}
